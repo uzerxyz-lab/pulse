@@ -22,14 +22,16 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Re-create Flutter Structure
-        run: flutter create --platforms=android .
+      - name: Re-create Android Project
+        run: |
+          rm -rf android
+          flutter create --platforms=android --org com.example.pulse .
 
       - name: Get Dependencies
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk --debug
+        run: flutter build apk --debug --no-tree-shake-icons
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
